@@ -120,7 +120,7 @@
   @keyframes pulse{50%{opacity:.25}}
   .stage-frame{position:relative; margin:0 auto; width:100%; min-width:0; max-width:100%; border-radius:14px; overflow:hidden; border:1.5px solid var(--line2); background:#e8d9ba}
   .stage-frame.drag-over{border-color:var(--red); box-shadow:0 0 0 3px rgba(198,47,29,.35)}
-  canvas#stage{display:block; width:100%; height:100%; max-width:100%; min-width:0; cursor:pointer; touch-action:pan-y}
+  canvas#stage{display:block; width:100%; height:100%; max-width:100%; min-width:0}
 
   .transport{display:flex; align-items:center; gap:12px; padding:16px 2px 2px}
   .play-btn{width:52px;height:52px;flex:0 0 52px;border-radius:50%; border:1.5px solid #9c2113; background:linear-gradient(180deg,#d93a24,var(--red)); color:#fff7e8; display:grid; place-items:center; box-shadow:0 4px 0 #7e1a0e}
@@ -455,7 +455,7 @@
       </details>
       <details>
         <summary><span data-i18n="faq4Q">为什么导出要等完整的时长？</span><span class="plus">+</span></summary>
-        <p data-i18n="faq4A">视频是实时录制砧板上的画面并同步刀声。想更快导出，可以先把切割速度调高。</p>
+        <p data-i18n="faq4A">视频是实时录制切割台的画面并同步刀声。想更快导出，可以先把切割速度调高。</p>
       </details>
     </div>
   </section>
@@ -483,10 +483,10 @@ var I18N = {
     brandName:'像素切割工作室',
     xCredit:'作者 Mr Christmas',
     heroTitle:'一刀一刀，把图片切成<br><span class="red">ASMR</span> <span class="gold">像素</span>视频',
-    heroSub:'一块晶莹剔透、QQ弹弹的果冻方块放在木砧板上。先出现一条切割引导线，绿柄长刀沿线竖切、横切：1 块变 2 块，2 块变 4 块……图片在越来越细、还会弹弹的方块里慢慢浮现，最后一刀扫过，露出完整的原图。戳一戳，它还会晃。',
+    heroSub:'一块光滑的大方块放在木桌上，绿柄长刀一刀一刀竖切、横切：1 块变 2 块，2 块变 4 块……图片在越来越细的方块里慢慢浮现，最后一刀扫过，露出完整的原图。配上欢乐的切削声，导出就能发。',
     heroUpload:'上传你的图片', heroSample:'用示例图',
     chipLocal:'100% 本地处理', chipFps:'· 60 FPS', chipFormat:'导出', chipNoSignup:'无需注册',
-    stageTitle:'切割砧板', gridNow:'当前', recording:'录制中', durationLbl:'时长',
+    stageTitle:'切割台', gridNow:'当前', recording:'录制中', durationLbl:'时长',
     exporting:'正在录制视频…请勿关闭此页',
     resultTitle:'你的视频已生成', download:'下载视频',
     dzTitle:'把图片拖到这里', dzSub:'或按 Ctrl+V 粘贴 · PNG、JPG、WebP · 最大 15 MB',
@@ -499,7 +499,7 @@ var I18N = {
     privacyNote:'图片不会离开你的设备——切分、音效和录制全部在这个浏览器页面里完成。',
     howTitle:'三步生成视频', howLead:'不用装 App，不用注册。选图、调好节奏、导出发布。',
     step1T:'放入图片', step1P:'拖放、Ctrl+V 粘贴或点选图片。颜色鲜明、主体居中的图，切分时浮现得最漂亮。',
-    step2T:'看它越切越细', step2P:'每一刀之前先出现一条引导线，绿柄长刀沿线切下，竖切、横切交替。果冻块每切一刀就弹一下，数量每轮翻倍，音调也一点点变高。',
+    step2T:'看它越切越细', step2P:'绿柄长刀逐线竖切、横切交替，每一轮方块数量翻倍，音调也一点点变高。精细度越高，最后浮现的画面越清晰。',
     step3T:'导出发布', step3P:'点「导出视频」，等刀切完整轮即可下载——方形发动态，竖屏发抖音 / Reels / TikTok。',
     faqTitle:'常见问题', faqLead:'大家最常问的几件事。',
     faq1Q:'我的图片会被上传到服务器吗？',
@@ -509,16 +509,16 @@ var I18N = {
     faq3Q:'什么样的图片效果最好？',
     faq3A:'主体大、颜色对比强的图——Logo、头像、美食、风景都很好。画面太暗或颜色太单一时，前几轮方块会显得平淡。',
     faq4Q:'为什么导出要等完整的时长？',
-    faq4A:'视频是实时录制砧板上的画面并同步刀声。想更快导出，可以先把切割速度调高。',
+    faq4A:'视频是实时录制切割台的画面并同步刀声。想更快导出，可以先把切割速度调高。',
     footerNote:'一刀一刀，切出治愈感。',
-    stReady:'示例图已就绪，正在为你切一遍——戳一戳果冻块，它会弹弹的；也可以直接换上你的图片。',
+    stReady:'示例图已就绪，正在为你切一遍——也可以直接换上你的图片。',
     stLoaded:'图片已载入，正在切给你看；满意后点「导出视频」。',
     stSample:'已换回示例图，正在重新切一遍。',
     stPlaying:'切割中…一轮比一轮细。',
     stPaused:'已暂停，拖动进度条可以回看每一轮。',
     stDone:'切完了——最后一刀扫过，完整原图露出来了。点重播或导出视频。',
     stExporting:'正在实时录制，刀声同步录入…',
-    stExported:'导出完成！视频就在砧板下方，点「下载视频」。',
+    stExported:'导出完成！视频就在切割台下方，点「下载视频」。',
     stCancelled:'已取消录制。',
     stErrType:'这个文件不是 PNG、JPG 或 WebP 图片。',
     stErrSize:'图片超过 15 MB，请换一张小一点的。',
@@ -530,11 +530,10 @@ var I18N = {
     brandName:'Pixel Cut Studio',
     xCredit:'Built by Mr Christmas',
     heroTitle:'Slice any photo into<br><span class="red">ASMR</span> <span class="gold">pixel</span> video, cut by cut',
-
-    heroSub:'One plump, translucent jelly block rests on a wooden cutting board. A guide line appears, then the long green-handled knife slices along it, vertical then horizontal: 1 block becomes 2, 2 become 4, and your picture emerges from ever-finer jiggling blocks until one final sweep reveals it whole. Poke it: it wobbles.',
+    heroSub:'One glossy block sits on a wooden table. A long green-handled knife slices it line by line, vertical then horizontal — 1 block becomes 2, 2 become 4 — and your picture emerges from ever-finer blocks until one final sweep reveals it whole. With playful cutting sounds, ready to post.',
     heroUpload:'Upload your photo', heroSample:'Use sample image',
     chipLocal:'100% processed locally', chipFps:'· 60 FPS', chipFormat:'Exports', chipNoSignup:'No sign-up',
-    stageTitle:'Cutting board', gridNow:'Grid', recording:'RECORDING', durationLbl:'Duration',
+    stageTitle:'Cutting table', gridNow:'Grid', recording:'RECORDING', durationLbl:'Duration',
     exporting:'Recording video… keep this page open',
     resultTitle:'Your video is ready', download:'Download video',
     dzTitle:'Drag & drop an image here', dzSub:'or paste with Ctrl+V · PNG, JPG, WebP · max 15 MB',
@@ -547,7 +546,7 @@ var I18N = {
     privacyNote:'Your photo never leaves your device — cutting, sound and recording all happen inside this page.',
     howTitle:'Three steps to your video', howLead:'No app, no account. Pick a photo, set the rhythm, export and post.',
     step1T:'Drop a photo in', step1P:'Drag & drop, paste with Ctrl+V, or tap to choose. Bold colors and a centered subject emerge most beautifully.',
-    step2T:'Watch it get finer', step2P:'A guide line marks each cut before the green-handled knife glides along it, alternating vertical and horizontal. The jelly blocks jiggle with every slice, doubling each round as the pitch climbs.',
+    step2T:'Watch it get finer', step2P:'The green-handled knife cuts line by line, alternating vertical and horizontal, doubling the blocks each round as the pitch climbs. Higher detail reveals a sharper picture.',
     step3T:'Export & post', step3P:'Hit Export video, let the knife finish, then download — square for feeds, vertical for TikTok, Reels and Shorts.',
     faqTitle:'FAQ', faqLead:'The things people ask most.',
     faq1Q:'Is my photo uploaded to a server?',
@@ -557,9 +556,9 @@ var I18N = {
     faq3Q:'Which photos work best?',
     faq3A:'Big subjects with strong color contrast — logos, portraits, food, landscapes. Very dark or flat images look plainer in the early rounds.',
     faq4Q:'Why does exporting take the full duration?',
-    faq4A:'The video is recorded live from the cutting board with synced knife audio. Raise the cut speed first for a faster export.',
+    faq4A:'The video is recorded live from the cutting table with synced knife audio. Raise the cut speed first for a faster export.',
     footerNote:'Cut by cut, pure satisfaction.',
-    stReady:'Sample loaded and cutting for you — poke the jelly, it jiggles. Or drop in your own photo.',
+    stReady:'Sample loaded and cutting for you — or drop in your own photo.',
     stLoaded:'Image loaded and cutting. Hit Export video when it feels right.',
     stSample:'Back to the sample image, cutting again.',
     stPlaying:'Cutting… finer every round.',
@@ -610,46 +609,19 @@ function fmtBytes(b){
   return Math.max(1, Math.round(b/1024))+' KB';
 }
 function slabRect(){
-  /* jelly slab resting on the cutting board, room above for the board handle */
-  var u = Math.min(state.W, state.H);
-  var mx = state.W*0.12;
-  var top = u*0.145, bottom = u*0.145;
+  var mx = state.W*0.115;
+  var top = state.H*0.085, bottom = state.H*0.165;
   return { x:mx, y:top, w:state.W-mx*2, h:state.H-top-bottom };
 }
-function css(rgb, a){
-  return 'rgba(' + Math.round(clamp(rgb[0],0,255)) + ',' +
-                   Math.round(clamp(rgb[1],0,255)) + ',' +
-                   Math.round(clamp(rgb[2],0,255)) + ',' + a + ')';
+function shade(rgb, f){
+  return 'rgb(' + Math.round(clamp(rgb[0]*f,0,255)) + ',' +
+                  Math.round(clamp(rgb[1]*f,0,255)) + ',' +
+                  Math.round(clamp(rgb[2]*f,0,255)) + ')';
 }
-function lighten(rgb, f){
-  return [lerp(rgb[0],255,f), lerp(rgb[1],255,f), lerp(rgb[2],255,f)];
-}
-function deepen(rgb, f){
-  return [rgb[0]*f, rgb[1]*f, rgb[2]*f];
-}
-
-/* ================= jelly spring physics (tưng tưng) ================= */
-var jelly = { x:0, vx:0, y:0, vy:0 };   /* x: lateral sway, y: squash/stretch */
-var ripples = [];                        /* poke ripples {x,y,t0,amp} in slab fractions */
-var jellyClock = 0;
-var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-function jellyImpulse(sx, sy){
-  var k = reduceMotion ? 0.3 : 1;
-  jelly.vx += sx*k;
-  jelly.vy += sy*k;
-}
-function updateJelly(dt){
-  jellyClock += dt;
-  var sub = 2, h = dt/sub, i;
-  for (i=0;i<sub;i++){
-    jelly.vx += (-115*jelly.x - 5.0*jelly.vx)*h;
-    jelly.x  += jelly.vx*h;
-    jelly.vy += (-150*jelly.y - 5.6*jelly.vy)*h;
-    jelly.y  += jelly.vy*h;
-  }
-  jelly.x = clamp(jelly.x, -0.045, 0.045);
-  jelly.y = clamp(jelly.y, -0.055, 0.065);
-  ripples = ripples.filter(function(r){ return jellyClock - r.t0 < 1.7; });
+function mixWhite(rgb, f){
+  return 'rgb(' + Math.round(lerp(rgb[0],255,f)) + ',' +
+                  Math.round(lerp(rgb[1],255,f)) + ',' +
+                  Math.round(lerp(rgb[2],255,f)) + ')';
 }
 function rr(g, x, y, w, h, r){
   r = Math.min(r, w/2, h/2);
@@ -678,35 +650,16 @@ function drawSourceCover(){
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(currentSource.el, (slabW-dw)/2, (slabH-dh)/2, dw, dh);
   }
-  /* clean final slab: whole picture, still wet translucent jelly */
+  /* clean final slab: image + permanent soft gloss */
   cleanCanvas.width = slabW; cleanCanvas.height = slabH;
   var c = cleanCanvas.getContext('2d');
-  c.globalAlpha = 0.97;
   c.drawImage(sourceCanvas, 0, 0);
-  c.globalAlpha = 1;
-  var top = c.createLinearGradient(0,0,0,slabH*0.46);
-  top.addColorStop(0,'rgba(255,255,255,0.20)'); top.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle = top; c.fillRect(0,0,slabW,slabH*0.46);
-  /* big soft specular pool, top-left, like light on wet jelly */
-  var spec = c.createRadialGradient(slabW*0.26,slabH*0.13,10,slabW*0.26,slabH*0.13,slabW*0.52);
-  spec.addColorStop(0,'rgba(255,255,255,0.34)');
-  spec.addColorStop(0.55,'rgba(255,255,255,0.10)');
-  spec.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle = spec; c.fillRect(0,0,slabW,slabH*0.7);
-  /* bright wet streak */
-  c.save();
-  c.translate(slabW*0.24, slabH*0.10);
-  c.rotate(-0.32);
-  var streak = c.createRadialGradient(0,0,2,0,0,slabW*0.20);
-  streak.addColorStop(0,'rgba(255,255,255,0.55)');
-  streak.addColorStop(1,'rgba(255,255,255,0)');
-  c.fillStyle = streak;
-  c.beginPath(); c.ellipse(0,0,slabW*0.20,slabH*0.045,0,0,Math.PI*2); c.fill();
-  c.restore();
-  /* light refracting along the bottom edge, no dark shading */
-  var bot = c.createLinearGradient(0,slabH*0.82,0,slabH);
-  bot.addColorStop(0,'rgba(255,255,255,0)'); bot.addColorStop(1,'rgba(255,252,240,0.20)');
-  c.fillStyle = bot; c.fillRect(0,slabH*0.82,slabW,slabH*0.18);
+  var top = c.createLinearGradient(0,0,0,slabH*0.42);
+  top.addColorStop(0,'rgba(255,255,255,0.15)'); top.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle = top; c.fillRect(0,0,slabW,slabH*0.42);
+  var bot = c.createLinearGradient(0,slabH*0.8,0,slabH);
+  bot.addColorStop(0,'rgba(0,0,0,0)'); bot.addColorStop(1,'rgba(0,0,0,0.10)');
+  c.fillStyle = bot; c.fillRect(0,slabH*0.8,slabW,slabH*0.2);
   compCanvas.width = slabW; compCanvas.height = slabH;
 }
 function targetGrid(){
@@ -740,18 +693,16 @@ function averageColors(cols, rows){
   return out;
 }
 
-/* Translucent jelly blocks (mọng nước): plump rounded droplets with wet
-   specular highlights, a soft inner glow and slight transparency.
-   Gaps stay transparent so the pale jelly sheet and board show through —
-   no dark backing anywhere. */
+var GAP_COLOR = '#152636';
 function renderLevel(cols, rows){
   var c = document.createElement('canvas');
   c.width = slabW; c.height = slabH;
   var g = c.getContext('2d');
+  g.fillStyle = GAP_COLOR; g.fillRect(0,0,slabW,slabH);
   var cw = slabW/cols, ch = slabH/rows;
   var m = Math.min(cw,ch);
-  var gap = clamp(m*0.15, 1, 15);
-  var radius = clamp(m*0.34, 1, 42);
+  var gap = clamp(m*0.13, 0.8, 13);
+  var radius = clamp(m*0.24, 0.8, 30);
   var colors = averageColors(cols, rows);
   if (cols === 1 && rows === 1) dominant = colors[0];
   for (var r=0;r<rows;r++){
@@ -759,72 +710,36 @@ function renderLevel(cols, rows){
       var rgb = colors[r*cols+col];
       var x = col*cw + gap/2, y = r*ch + gap/2;
       var w = cw-gap, h = ch-gap;
-      if (m > 11){
-        /* soft warm contact shadow so the droplet sits on the sheet */
-        g.fillStyle = 'rgba(122,88,44,0.20)';
-        rr(g, x, y+gap*0.42, w, h, radius); g.fill();
-      }
-      if (m > 24){
+      if (m > 26){
         var grad = g.createLinearGradient(0, y, 0, y+h);
-        grad.addColorStop(0, css(lighten(rgb,0.42), 0.90));
-        grad.addColorStop(0.30, css(lighten(rgb,0.14), 0.93));
-        grad.addColorStop(0.72, css(rgb, 0.94));
-        grad.addColorStop(1, css(deepen(rgb,0.90), 0.94));
+        grad.addColorStop(0, mixWhite(rgb, 0.30));
+        grad.addColorStop(0.32, shade(rgb, 1.05));
+        grad.addColorStop(0.76, shade(rgb, 0.95));
+        grad.addColorStop(1, shade(rgb, 0.80));
         g.fillStyle = grad;
       } else {
-        g.fillStyle = css(lighten(rgb,0.10), 0.94);
+        g.fillStyle = shade(rgb, 1.0);
       }
       rr(g, x, y, w, h, radius); g.fill();
-      if (m > 12){
+      if (m > 13){
         g.save();
         rr(g, x, y, w, h, radius); g.clip();
-        /* inner glow: light pooling inside the jelly */
-        if (m > 24){
-          var glow = g.createRadialGradient(x+w*0.5,y+h*0.42,2,x+w*0.5,y+h*0.42,m*0.72);
-          glow.addColorStop(0, css(lighten(rgb,0.55), 0.34));
-          glow.addColorStop(1, css(lighten(rgb,0.55), 0));
-          g.fillStyle = glow; g.fillRect(x, y, w, h);
-        }
-        /* wet top sheen */
-        var sheen = g.createLinearGradient(0, y, 0, y+h*0.55);
-        sheen.addColorStop(0,'rgba(255,255,255,0.42)');
+        var sheen = g.createLinearGradient(0, y, 0, y+h*0.52);
+        sheen.addColorStop(0,'rgba(255,255,255,0.40)');
         sheen.addColorStop(1,'rgba(255,255,255,0)');
-        g.fillStyle = sheen; g.fillRect(x, y, w, h*0.55);
-        /* glossy specular blob, top-left */
-        g.save();
-        g.translate(x+w*0.30, y+h*0.20);
-        g.rotate(-0.38);
-        var spec = g.createRadialGradient(0,0,1,0,0,w*0.34);
-        spec.addColorStop(0,'rgba(255,255,255,0.78)');
-        spec.addColorStop(0.55,'rgba(255,255,255,0.28)');
-        spec.addColorStop(1,'rgba(255,255,255,0)');
-        g.fillStyle = spec;
-        g.beginPath(); g.ellipse(0,0,w*0.34,Math.max(2.5,h*0.15),0,0,Math.PI*2); g.fill();
+        g.fillStyle = sheen; g.fillRect(x, y, w, h*0.52);
+        /* white highlight tick, top-left */
+        g.fillStyle = 'rgba(255,255,255,0.85)';
+        var dashW = clamp(w*0.20, 4, 44), dashH = clamp(h*0.04, 2, 6.5);
+        rr(g, x+w*0.09, y+h*0.085, dashW, dashH, dashH/2); g.fill();
+        /* soft bottom inner shade */
+        var bsh = g.createLinearGradient(0, y+h*0.78, 0, y+h);
+        bsh.addColorStop(0,'rgba(0,0,0,0)'); bsh.addColorStop(1,'rgba(0,0,0,0.16)');
+        g.fillStyle = bsh; g.fillRect(x, y+h*0.78, w, h*0.22);
         g.restore();
-        /* tiny bright catch-light */
-        g.fillStyle = 'rgba(255,255,255,0.92)';
-        g.beginPath();
-        g.ellipse(x+w*0.22, y+h*0.15, clamp(w*0.055,1.6,9), clamp(h*0.035,1.2,6), -0.4, 0, Math.PI*2);
-        g.fill();
-        /* light refracting along the bottom rim */
-        var rim = g.createLinearGradient(0, y+h*0.74, 0, y+h);
-        rim.addColorStop(0,'rgba(255,255,255,0)');
-        rim.addColorStop(1,'rgba(255,252,238,0.34)');
-        g.fillStyle = rim; g.fillRect(x, y+h*0.74, w, h*0.26);
-        g.restore();
-        /* pale rim outline keeps light blocks readable on the board */
-        g.strokeStyle = 'rgba(255,255,255,0.55)';
-        g.lineWidth = clamp(m*0.02, 0.8, 2);
-        rr(g, x+0.7, y+0.7, w-1.4, h-1.4, radius); g.stroke();
-        g.strokeStyle = 'rgba(140,104,58,0.16)';
-        rr(g, x, y, w, h, radius); g.stroke();
-      } else if (m > 5.5){
-        g.fillStyle = 'rgba(255,255,255,0.30)';
-        rr(g, x+0.8, y+0.8, w-1.6, Math.max(1.6,h*0.36), radius*0.7); g.fill();
-        g.fillStyle = 'rgba(255,255,255,0.55)';
-        g.beginPath();
-        g.ellipse(x+w*0.28, y+h*0.22, Math.max(1,w*0.10), Math.max(0.8,h*0.07), -0.4, 0, Math.PI*2);
-        g.fill();
+      } else if (m > 6){
+        g.fillStyle = 'rgba(255,255,255,0.22)';
+        rr(g, x+0.8, y+0.8, w-1.6, Math.max(1.6,h*0.34), radius*0.7); g.fill();
       }
     }
   }
@@ -856,7 +771,6 @@ function buildTimeline(){
 function rebuild(keepFrac){
   var frac = state.duration ? state.t/state.duration : 0;
   drawSourceCover();
-  renderBackground();
   buildTimeline();
   state.t = keepFrac ? frac*state.duration : 0;
   lastSegIdx = segmentAt(state.t*state.speed).idx;
@@ -874,169 +788,40 @@ function segmentAt(story){
 }
 
 /* ================= rendering ================= */
-/* Table + light wooden cutting board (thớt) are prerendered once per frame
-   size; only the jelly, knife and sparkles move each frame. */
-var bgCanvas = document.createElement('canvas');
-function boardGeom(){
-  var s = slabRect();
-  var u = Math.min(state.W, state.H);
-  return { x:s.x-u*0.07, y:s.y-u*0.04, w:s.w+u*0.14, h:s.h+u*0.115, u:u, s:s };
-}
-function boardPath(g, b, dy){
-  var cx = b.x + b.w/2;
-  var hw = b.u*0.38, hx = cx-hw/2;
-  var hy = b.y - b.u*0.075 + dy;
-  var by = b.y + dy;
-  var r = b.u*0.055, hr = b.u*0.042;
-  g.beginPath();
-  g.moveTo(hx, by);
-  g.lineTo(hx, hy+hr);
-  g.quadraticCurveTo(hx, hy, hx+hr, hy);
-  g.lineTo(hx+hw-hr, hy);
-  g.quadraticCurveTo(hx+hw, hy, hx+hw, hy+hr);
-  g.lineTo(hx+hw, by);
-  g.lineTo(b.x+b.w-r, by);
-  g.quadraticCurveTo(b.x+b.w, by, b.x+b.w, by+r);
-  g.lineTo(b.x+b.w, by+b.h-r);
-  g.quadraticCurveTo(b.x+b.w, by+b.h, b.x+b.w-r, by+b.h);
-  g.lineTo(b.x+r, by+b.h);
-  g.quadraticCurveTo(b.x, by+b.h, b.x, by+b.h-r);
-  g.lineTo(b.x, by+r);
-  g.quadraticCurveTo(b.x, by, b.x+r, by);
-  g.closePath();
-}
-function drawTable(g){
+function drawWood(){
   var W = state.W, H = state.H;
-  var base = g.createLinearGradient(0,0,W,H);
-  base.addColorStop(0,'#f4e7cb'); base.addColorStop(0.5,'#ecd9b4'); base.addColorStop(1,'#e2c99c');
-  g.fillStyle = base; g.fillRect(0,0,W,H);
-  var plankW = W/5;
-  for (var p=0;p<5;p++){
-    g.fillStyle = p%2 ? 'rgba(160,120,64,0.05)' : 'rgba(255,252,240,0.08)';
-    g.fillRect(p*plankW, 0, plankW, H);
-    g.fillStyle = 'rgba(140,104,54,0.16)';
-    g.fillRect(p*plankW-1, 0, 2, H);
+  var base = ctx.createLinearGradient(0,0,W,H);
+  base.addColorStop(0,'#efe0c2'); base.addColorStop(0.5,'#e7d5ae'); base.addColorStop(1,'#ddc69a');
+  ctx.fillStyle = base; ctx.fillRect(0,0,W,H);
+  /* vertical planks */
+  var plankW = W/6;
+  for (var p=0;p<6;p++){
+    ctx.fillStyle = p%2 ? 'rgba(160,120,64,0.07)' : 'rgba(255,252,240,0.10)';
+    ctx.fillRect(p*plankW, 0, plankW, H);
+    ctx.fillStyle = 'rgba(120,88,44,0.28)';
+    ctx.fillRect(p*plankW-1, 0, 2, H);
   }
-  g.lineWidth = 1.3;
-  for (var i=0;i<55;i++){
+  /* grain */
+  ctx.lineWidth = 1.4;
+  for (var i=0;i<90;i++){
     var gx = hashRand(i*3+1)*W;
-    var amp = 3+hashRand(i*3+2)*8;
+    var amp = 3+hashRand(i*3+2)*9;
     var phase = hashRand(i*3+3)*20;
-    g.strokeStyle = 'rgba(150,112,58,' + (0.04+hashRand(i*7)*0.06).toFixed(3) + ')';
-    g.beginPath();
-    for (var y=0;y<=H;y+=Math.max(24,H/26)){
+    ctx.strokeStyle = 'rgba(150,112,58,' + (0.05+hashRand(i*7)*0.09).toFixed(3) + ')';
+    ctx.beginPath();
+    for (var y=0;y<=H;y+=Math.max(24,H/28)){
       var x = gx + Math.sin(y*0.004+phase)*amp;
-      if (y===0) g.moveTo(x,y); else g.lineTo(x,y);
+      if (y===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
     }
-    g.stroke();
+    ctx.stroke();
   }
-  var v = g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.45,W/2,H/2,Math.max(W,H)*0.80);
-  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(101,72,30,0.14)');
-  g.fillStyle = v; g.fillRect(0,0,W,H);
-}
-function drawBoard(g){
-  var b = boardGeom(), u = b.u;
-  var cx = b.x + b.w/2;
-  /* board thickness edge */
-  g.fillStyle = '#b8894f';
-  boardPath(g, b, u*0.017); g.fill();
-  /* soft realistic shadow on the table */
-  g.save();
-  g.shadowColor = 'rgba(96,66,26,0.38)';
-  g.shadowBlur = u*0.038;
-  g.shadowOffsetX = u*0.008;
-  g.shadowOffsetY = u*0.026;
-  g.fillStyle = '#e6c48c';
-  boardPath(g, b, 0); g.fill();
-  g.restore();
-  /* light bamboo face */
-  var face = g.createLinearGradient(0, b.y-u*0.09, 0, b.y+b.h);
-  face.addColorStop(0,'#f0d5a2');
-  face.addColorStop(0.45,'#e7c68d');
-  face.addColorStop(1,'#dbb173');
-  g.fillStyle = face;
-  boardPath(g, b, 0); g.fill();
-  g.save();
-  boardPath(g, b, 0); g.clip();
-  /* horizontal bamboo strips */
-  var strips = 6, sh = b.h/strips;
-  for (var p=0;p<strips;p++){
-    g.fillStyle = p%2 ? 'rgba(176,128,64,0.10)' : 'rgba(255,246,222,0.13)';
-    g.fillRect(b.x, b.y+p*sh, b.w, sh);
-    g.fillStyle = 'rgba(146,102,50,0.28)';
-    g.fillRect(b.x, b.y+p*sh-1, b.w, 2);
-    g.fillStyle = 'rgba(255,250,232,0.35)';
-    g.fillRect(b.x, b.y+p*sh+1, b.w, 1.5);
-  }
-  /* wood grain running along the board */
-  g.lineWidth = 1.3;
-  for (var i=0;i<80;i++){
-    var gy = b.y - u*0.08 + hashRand(i*5+1)*(b.h+u*0.08);
-    var amp = 1.5+hashRand(i*5+2)*4;
-    var phase = hashRand(i*5+3)*20;
-    g.strokeStyle = 'rgba(158,112,54,' + (0.05+hashRand(i*11)*0.09).toFixed(3) + ')';
-    g.beginPath();
-    for (var x=b.x;x<=b.x+b.w;x+=Math.max(22,b.w/30)){
-      var yy = gy + Math.sin(x*0.006+phase)*amp;
-      if (x===b.x) g.moveTo(x,yy); else g.lineTo(x,yy);
-    }
-    g.stroke();
-  }
-  /* a couple of knots */
-  [[0.16,0.30],[0.85,0.72]].forEach(function(k, ki){
-    var kx = b.x+b.w*k[0], ky = b.y+b.h*k[1];
-    for (var ring=4;ring>=1;ring--){
-      g.strokeStyle = 'rgba(146,102,50,' + (0.10+ (4-ring)*0.05) + ')';
-      g.lineWidth = 1.6;
-      g.beginPath();
-      g.ellipse(kx, ky, ring*u*0.011, ring*u*0.006, 0.2, 0, Math.PI*2);
-      g.stroke();
-    }
-  });
-  /* sheen across the polished board */
-  var sheen = g.createLinearGradient(b.x, b.y, b.x+b.w, b.y+b.h);
-  sheen.addColorStop(0,'rgba(255,255,255,0.16)');
-  sheen.addColorStop(0.4,'rgba(255,255,255,0)');
-  sheen.addColorStop(1,'rgba(120,82,36,0.10)');
-  g.fillStyle = sheen;
-  g.fillRect(b.x, b.y-u*0.09, b.w, b.h+u*0.09);
-  g.restore();
-  /* juice groove around the working area */
-  var gi = u*0.034;
-  g.strokeStyle = 'rgba(255,248,228,0.45)';
-  g.lineWidth = u*0.013;
-  rr(g, b.x+gi, b.y+gi+2, b.w-gi*2, b.h-gi*2, u*0.04); g.stroke();
-  g.strokeStyle = 'rgba(140,98,48,0.38)';
-  rr(g, b.x+gi, b.y+gi, b.w-gi*2, b.h-gi*2, u*0.04); g.stroke();
-  /* handle hanging hole */
-  var holeY = b.y - u*0.040, holeR = u*0.023;
-  g.fillStyle = '#e9d3a9';
-  g.beginPath(); g.arc(cx, holeY, holeR, 0, Math.PI*2); g.fill();
-  g.strokeStyle = 'rgba(122,84,38,0.55)';
-  g.lineWidth = Math.max(2, u*0.004);
-  g.beginPath(); g.arc(cx, holeY, holeR, Math.PI*0.9, Math.PI*2.05); g.stroke();
-  g.strokeStyle = 'rgba(255,248,228,0.7)';
-  g.beginPath(); g.arc(cx, holeY, holeR, Math.PI*0.08, Math.PI*0.85); g.stroke();
-  /* board outline */
-  g.strokeStyle = 'rgba(140,98,48,0.35)';
-  g.lineWidth = 1.6;
-  boardPath(g, b, 0); g.stroke();
-  /* engraved credit on the board */
-  g.save();
-  g.textAlign = 'right';
-  g.fillStyle = 'rgba(122,84,38,0.55)';
-  g.font = '700 ' + Math.max(15, u*0.019) + 'px Archivo, "Noto Sans SC", sans-serif';
-  g.fillText('Mr Christmas', b.x+b.w-u*0.048, b.y+b.h-u*0.026);
-  g.restore();
-}
-function renderBackground(){
-  bgCanvas.width = state.W; bgCanvas.height = state.H;
-  var g = bgCanvas.getContext('2d');
-  drawTable(g);
-  drawBoard(g);
+  /* soft vignette */
+  var v = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,W/2,H/2,Math.max(W,H)*0.78);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(92,64,26,0.20)');
+  ctx.fillStyle = v; ctx.fillRect(0,0,W,H);
 }
 
-var TOP_SCALE = 0.96;
+var TOP_SCALE = 0.945;
 function slabPath(g, dy){
   var s = slabRect();
   var cx = s.x + s.w/2;
@@ -1055,85 +840,33 @@ function slabPath(g, dy){
   g.closePath();
 }
 function drawSlabBase(){
-  /* translucent jelly thickness + soft warm shadow on the board, never dark */
-  var u = Math.min(state.W,state.H);
-  var depth = Math.max(7, u*0.014);
+  var depth = Math.max(9, Math.min(state.W,state.H)*0.018);
   ctx.save();
-  ctx.shadowColor = 'rgba(110,78,34,' + (0.34 - jelly.y*1.4).toFixed(3) + ')';
-  ctx.shadowBlur = u*(0.034 + Math.max(0,jelly.y)*0.35);
-  ctx.shadowOffsetX = depth*0.55 + jelly.x*u*0.5;
-  ctx.shadowOffsetY = depth*1.25;
-  ctx.fillStyle = 'rgba(255,248,230,0.55)';
+  ctx.shadowColor = 'rgba(80,58,24,0.42)';
+  ctx.shadowBlur = Math.min(state.W,state.H)*0.04;
+  ctx.shadowOffsetX = depth*0.7;
+  ctx.shadowOffsetY = depth*1.5;
+  ctx.fillStyle = '#0d1a29';
   slabPath(ctx, depth); ctx.fill();
   ctx.restore();
-  ctx.fillStyle = 'rgba(255,244,214,0.42)';
+  /* dark navy thickness edge */
+  ctx.fillStyle = '#0d1a29';
   slabPath(ctx, depth); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.20)';
+  ctx.fillStyle = GAP_COLOR;
   slabPath(ctx, 0); ctx.fill();
 }
 function drawWarped(img){
-  /* slight perspective + jelly squash/sway + poke ripples, anchored at the base */
   var s = slabRect();
   var cx = s.x + s.w/2;
-  var bottom = s.y + s.h;
-  var breathe = Math.sin(jellyClock*1.7)*0.0022;
-  var scaleY = 1 + jelly.y + breathe;
-  var scaleX = 1 - jelly.y*0.55;
-  var strips = 80;
+  var strips = 72;
   var sh = img.height/strips;
   for (var i=0;i<strips;i++){
     var t = (i+0.5)/strips;
     var scale = TOP_SCALE + (1-TOP_SCALE)*t;
-    var dw = s.w*scale*scaleX;
-    var yTop = s.y + i*s.h/strips;
-    var y2 = bottom - (bottom-yTop)*scaleY;
-    var dx = jelly.x*s.w*(1-t);
-    for (var ri=0;ri<ripples.length;ri++){
-      var rp = ripples[ri];
-      var age = jellyClock - rp.t0;
-      if (age < 0 || age > 1.7) continue;
-      var distY = Math.abs(t - rp.y);
-      dx += Math.sin(distY*24 - age*15) * Math.exp(-age*2.7) *
-            Math.exp(-distY*3.4) * rp.amp * s.w;
-    }
+    var dw = s.w*scale;
     ctx.drawImage(img, 0, i*sh, img.width, sh+1,
-                  cx-dw/2+dx, y2, dw, s.h/strips*scaleY+1.2);
+                  cx-dw/2, s.y + i*s.h/strips, dw, s.h/strips+1.2);
   }
-}
-/* Straight guide line shown BEFORE each cut, where the knife will slice.
-   Drawn in slab space so it wobbles and warps with the jelly. */
-function drawGuide(g, axis, frac, alpha){
-  if (alpha <= 0.02) return;
-  var u = Math.min(slabW, slabH);
-  var inset = u*0.018;
-  var x1, y1, x2, y2;
-  if (axis === 'v'){ x1 = x2 = frac*slabW; y1 = inset; y2 = slabH-inset; }
-  else { y1 = y2 = frac*slabH; x1 = inset; x2 = slabW-inset; }
-  g.save();
-  g.globalAlpha = alpha;
-  g.lineCap = 'round';
-  g.setLineDash([u*0.024, u*0.017]);
-  g.lineDashOffset = -jellyClock*u*0.055;
-  /* warm underlay so the line reads on pale blocks too */
-  g.strokeStyle = 'rgba(166,92,44,0.42)';
-  g.lineWidth = Math.max(3.2, u*0.0068);
-  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
-  /* bright scored core */
-  g.shadowColor = 'rgba(255,255,255,0.9)';
-  g.shadowBlur = u*0.008;
-  g.strokeStyle = 'rgba(255,255,255,0.96)';
-  g.lineWidth = Math.max(1.9, u*0.0034);
-  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
-  g.setLineDash([]);
-  g.shadowBlur = 0;
-  /* end dots mark where the cut starts and finishes */
-  g.fillStyle = 'rgba(255,255,255,0.95)';
-  [[x1,y1],[x2,y2]].forEach(function(pt){
-    g.beginPath(); g.arc(pt[0], pt[1], Math.max(3, u*0.0075), 0, Math.PI*2); g.fill();
-    g.strokeStyle = 'rgba(166,92,44,0.5)';
-    g.lineWidth = 1.4; g.stroke();
-  });
-  g.restore();
 }
 function mapX(x, y){
   var s = slabRect();
@@ -1283,16 +1016,6 @@ function render(){
   var g = compCanvas.getContext('2d');
   g.globalAlpha = 1;
   g.clearRect(0,0,slabW,slabH);
-  /* pale translucent jelly sheet under the blocks: gaps glow milky, never dark */
-  var sheet = g.createLinearGradient(0,0,slabW*0.4,slabH);
-  sheet.addColorStop(0,'rgba(255,255,255,0.42)');
-  sheet.addColorStop(0.55,'rgba(255,250,236,0.28)');
-  sheet.addColorStop(1,'rgba(255,240,208,0.34)');
-  g.fillStyle = sheet;
-  rr(g, 2, 2, slabW-4, slabH-4, Math.min(slabW,slabH)*0.035); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,0.65)';
-  g.lineWidth = 2;
-  rr(g, 2, 2, slabW-4, slabH-4, Math.min(slabW,slabH)*0.035); g.stroke();
   var gridLabel;
   var knife = null; /* {kind, x/y, ...} drawn after slab */
   var sparkles = [];
@@ -1318,23 +1041,16 @@ function render(){
       }
       g.restore();
     }
+    /* bright fresh cut line */
     var lineFrac = (seg.line+0.5)/stripCount;
-    /* straight guide line first: it appears while the knife glides toward
-       the cut, then fades as the blade presses through */
-    var guideAlpha = smooth(f/0.09) * (1 - smooth((f-0.40)/0.26));
-    guideAlpha *= (0.86 + 0.14*Math.sin(jellyClock*9)) * (seg.lines > 32 ? 0.55 : 1);
-    drawGuide(g, seg.axis, lineFrac, guideAlpha);
-    /* bright fresh cut line left behind the blade */
-    if (revealF > 0){
-      g.save();
-      g.strokeStyle = 'rgba(255,255,255,' + (0.55*(1-revealF*0.6)).toFixed(3) + ')';
-      g.lineWidth = Math.max(1.6, Math.min(slabW,slabH)*0.0028);
-      g.beginPath();
-      if (seg.axis === 'v'){ g.moveTo(lineFrac*slabW, 0); g.lineTo(lineFrac*slabW, slabH); }
-      else { g.moveTo(0, lineFrac*slabH); g.lineTo(slabW, lineFrac*slabH); }
-      g.stroke();
-      g.restore();
-    }
+    g.save();
+    g.strokeStyle = 'rgba(255,255,255,' + (0.55*(1-revealF*0.6)).toFixed(3) + ')';
+    g.lineWidth = Math.max(1.6, Math.min(slabW,slabH)*0.0028);
+    g.beginPath();
+    if (seg.axis === 'v'){ g.moveTo(lineFrac*slabW, 0); g.lineTo(lineFrac*slabW, slabH); }
+    else { g.moveTo(0, lineFrac*slabH); g.lineTo(slabW, lineFrac*slabH); }
+    g.stroke();
+    g.restore();
     /* knife pose */
     var glide = smooth(f/0.55);
     var dipPulse = Math.sin(clamp((f-0.35)/0.65,0,1)*Math.PI);
@@ -1405,26 +1121,13 @@ function render(){
     gridLabel = levels[seg.from].cols + ' × ' + levels[seg.from].rows;
   } else {
     g.drawImage(levels[seg.from].canvas, 0, 0);
-    if (seg.from === 0){
-      /* the very first guide line fades in before the knife arrives */
-      drawGuide(g, 'v', 0.5, smooth(f/0.35)*(0.86+0.14*Math.sin(jellyClock*9)));
-    }
     gridLabel = levels[seg.from].cols + ' × ' + levels[seg.from].rows;
   }
-  ctx.drawImage(bgCanvas, 0, 0);
+  drawWood();
   drawSlabBase();
   ctx.save();
-  var u = Math.min(state.W, state.H);
-  rr(ctx, s.x-u*0.05, s.y-u*0.06, s.w+u*0.10, s.h+u*0.11, u*0.07);
-  ctx.clip();
+  slabPath(ctx, 0); ctx.clip();
   drawWarped(compCanvas);
-  /* living wet sheen that drifts as the jelly sways */
-  var sheenX = s.x + s.w*(0.30 + jelly.x*2.2);
-  var liveSheen = ctx.createRadialGradient(sheenX, s.y+s.h*0.10, 8, sheenX, s.y+s.h*0.10, s.w*0.55);
-  liveSheen.addColorStop(0,'rgba(255,255,255,0.16)');
-  liveSheen.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle = liveSheen;
-  ctx.fillRect(s.x-u*0.05, s.y-u*0.06, s.w+u*0.10, s.h*0.75);
   if (seg.type === 'end'){
     /* gentle shine sweep across the finished picture */
     var shineF = smooth(clamp(f*1.25,0,1));
@@ -1446,6 +1149,14 @@ function render(){
     lastGridLabel = gridLabel;
     $('gridNow').textContent = gridLabel;
   }
+  /* watermark on the table */
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#6d4c1c';
+  ctx.font = '700 ' + Math.max(17, state.W*0.020) + 'px Archivo, "Noto Sans SC", sans-serif';
+  ctx.fillText('Mr Christmas', state.W-22, state.H-18);
+  ctx.restore();
 }
 
 /* ================= audio (synthesized ASMR) ================= */
@@ -1520,34 +1231,6 @@ function playCutSound(seg, delay){
   og.gain.exponentialRampToValueAtTime(0.0001, now+0.16);
   osc.connect(og); og.connect(audio.master);
   osc.start(now+0.015); osc.stop(now+0.18);
-  /* wet jelly wobble under the bigger early cuts */
-  if (seg.lines <= 16){
-    var wob = ac.createOscillator(), wg = ac.createGain();
-    wob.type = 'sine';
-    var w0 = 210*Math.pow(1.06, phase)*detune;
-    wob.frequency.setValueAtTime(w0, now+0.02);
-    wob.frequency.exponentialRampToValueAtTime(w0*0.52, now+0.16);
-    wob.frequency.exponentialRampToValueAtTime(w0*0.78, now+0.34);
-    wg.gain.setValueAtTime(0.0001, now+0.02);
-    wg.gain.exponentialRampToValueAtTime(0.10*rate, now+0.05);
-    wg.gain.exponentialRampToValueAtTime(0.0001, now+0.38);
-    wob.connect(wg); wg.connect(audio.master);
-    wob.start(now+0.02); wob.stop(now+0.4);
-  }
-}
-function playJellySound(strength){
-  if (!audio.ctx || !state.sound) return;
-  var ac = audio.ctx, now = ac.currentTime;
-  var osc = ac.createOscillator(), og = ac.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(300, now);
-  osc.frequency.exponentialRampToValueAtTime(130, now+0.14);
-  osc.frequency.exponentialRampToValueAtTime(215, now+0.32);
-  og.gain.setValueAtTime(0.0001, now);
-  og.gain.exponentialRampToValueAtTime(0.14*strength, now+0.03);
-  og.gain.exponentialRampToValueAtTime(0.0001, now+0.42);
-  osc.connect(og); og.connect(audio.master);
-  osc.start(now); osc.stop(now+0.45);
 }
 function playRevealSound(){
   if (!audio.ctx || !state.sound) return;
@@ -1593,29 +1276,6 @@ function audioTick(){
   lastSegIdx = at.idx;
 }
 
-/* Knife presses make the jelly jiggle: impulse lands mid-cut, when the
-   blade actually presses through, bigger for early coarse cuts. */
-var pressIdx = -1;
-function jellyTick(){
-  var at = segmentAt(state.t*state.speed);
-  if (!state.playing){ pressIdx = at.idx; return; }
-  if (at.idx < pressIdx) pressIdx = at.idx;
-  var seg = at.seg;
-  var due = seg.type === 'cut' ? at.f >= 0.45
-          : (seg.type === 'reveal' || seg.type === 'end');
-  if (due && at.idx > pressIdx){
-    if (seg.type === 'cut'){
-      var sy = 0.55/Math.pow(seg.lines, 0.75);
-      jellyImpulse(seg.axis === 'v' ? (seg.line % 2 ? -1 : 1)*sy*0.30 : sy*0.12, -sy);
-    } else if (seg.type === 'reveal'){
-      jellyImpulse(0.06, -0.34);
-    } else {
-      jellyImpulse(-0.05, 0.30);
-    }
-    pressIdx = at.idx;
-  }
-}
-
 /* ================= playback ================= */
 var lastFrameAt = null;
 function tick(wallNow){
@@ -1635,8 +1295,6 @@ function tick(wallNow){
     updateTransportUI();
   }
   audioTick();
-  jellyTick();
-  updateJelly(dt);
   if (state.recording){
     var pct = Math.round(clamp(state.t/state.duration,0,1)*100);
     $('exportBar').style.width = pct+'%';
@@ -1957,45 +1615,6 @@ function init(){
     state.cancelRecord = true;
     state.playing = false; updatePlayUI();
     if (recorder && recorder.state !== 'inactive') recorder.stop();
-  });
-
-  /* poke the jelly: tap/click squashes it, hovering brushes it into a wobble */
-  var lastPokeAt = 0, lastPokeX = null, lastPokeY = null;
-  function pokePoint(e){
-    var rect = canvas.getBoundingClientRect();
-    var px = (e.clientX-rect.left)/rect.width*state.W;
-    var py = (e.clientY-rect.top)/rect.height*state.H;
-    var s = slabRect();
-    if (px < s.x || px > s.x+s.w || py < s.y || py > s.y+s.h) return null;
-    return { fx:(px-s.x)/s.w, fy:(py-s.y)/s.h, px:px, py:py };
-  }
-  function poke(e, strength){
-    var pt = pokePoint(e);
-    if (!pt) return;
-    ripples.push({ x:pt.fx, y:pt.fy, t0:jellyClock, amp:0.006+0.009*strength });
-    if (ripples.length > 6) ripples.shift();
-    jellyImpulse((pt.fx-0.5)*0.55*strength, -0.58*strength);
-  }
-  canvas.addEventListener('pointerdown', function(e){
-    if (state.sound) ensureAudio();
-    poke(e, 1);
-    playJellySound(1);
-    lastPokeX = e.clientX; lastPokeY = e.clientY;
-  });
-  canvas.addEventListener('pointermove', function(e){
-    if (e.pointerType !== 'mouse' && e.buttons === 0) return;
-    var nowMs = performance.now();
-    if (lastPokeX !== null && nowMs-lastPokeAt > 110){
-      var dist = Math.hypot(e.clientX-lastPokeX, e.clientY-lastPokeY);
-      if (dist > 14){
-        poke(e, Math.min(0.45, dist/220));
-        lastPokeAt = nowMs;
-      }
-    }
-    lastPokeX = e.clientX; lastPokeY = e.clientY;
-  });
-  canvas.addEventListener('pointerleave', function(){
-    lastPokeX = null; lastPokeY = null;
   });
 
   window.addEventListener('keydown', function(e){
